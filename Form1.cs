@@ -8,37 +8,38 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace WindowsFormsApp2
+namespace EmployeeApplications
 {
-    public partial class frmStudentInfo : Form
+    public partial class Form1 : Form
     {
-        public frmStudentInfo()
+        private List<Employee> employees = new List<Employee>();
+        public Form1()
         {
             InitializeComponent();
         }
-
         private void btnSubmit_Click(object sender, EventArgs e)
         {
             
-            string id = txtStudentID.Text;
-            string fname = txtFirstName.Text;
-            string lname = txtLastName.Text;
-
-           
-            StudentInfo student = new StudentInfo(id, fname, lname);
-
-            
-            lstStudentID.Items.Add(student.StudentID);
-            lstFirstName.Items.Add(student.FirstName);
-            lstLastName.Items.Add(student.LastName);
+            Employee emp = new Employee(
+                txtEmployeeID.Text,
+                txtFirstName.Text,
+                txtLastName.Text,
+                txtPosition.Text
+            );
 
             
-            txtStudentID.Clear();
+            employees.Add(emp);
+
+            
+            dgvEmployeeList.DataSource = null;
+            dgvEmployeeList.DataSource = employees;
+
+            
+            txtEmployeeID.Clear();
             txtFirstName.Clear();
             txtLastName.Clear();
-            txtStudentID.Focus();
+            txtPosition.Clear();
         }
-
-    
     }
 }
+    
